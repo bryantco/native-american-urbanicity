@@ -35,6 +35,10 @@ def calc_distance_miles(p1: np.ndarray, p2: np.ndarray) -> float:
 
     Returns:
         Distance in miles.
+
+    Notes:
+        This helper assumes projected coordinates in meters and should not be
+        used with longitude/latitude coordinates in degrees.
     """
     return float(np.linalg.norm(p1 - p2)) / METERS_PER_MILE
 
