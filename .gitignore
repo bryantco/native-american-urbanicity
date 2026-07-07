@@ -5,6 +5,9 @@
 **/*[Bb]uild
 **/*_[Ii]nternal
 
+# Misc folders
+.DS_Store
+
 # Data file extensions
 **.csv
 **.dta
