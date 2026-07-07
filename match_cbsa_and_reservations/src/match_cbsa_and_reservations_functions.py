@@ -49,7 +49,8 @@ def distance_to_nearest_centroid_miles(
         b: Array of centroids as [x, y] in EPSG:5070 (meters).
 
     Returns:
-        Tuple of matched centroid indices and distances in miles.
+        Tuple whose first array contains the nearest centroid index for each row
+        in a and whose second array contains the corresponding distances in miles.
     """
 
     return pairwise_distances_argmin_min(a, b, metric=calc_distance_miles)
