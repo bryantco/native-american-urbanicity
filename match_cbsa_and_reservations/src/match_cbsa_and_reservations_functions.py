@@ -39,12 +39,17 @@ def calc_distance_miles(p1: np.ndarray, p2: np.ndarray) -> float:
     return float(np.linalg.norm(p1 - p2)) / METERS_PER_MILE
 
 
-def distance_to_nearest_centroid_miles(a: np.ndarray, b: np.ndarray) -> float:
+def distance_to_nearest_centroid_miles(
+    a: np.ndarray, b: np.ndarray
+) -> tuple[np.ndarray, np.ndarray]:
     """Calculate distance to nearest centroid in b for each centroid in a.
 
     Args:
-        a: Array of centroids as [lon, lat] in EPSG:5070 (meters).
-        b: Array of centroids as [lon, lat] in EPSG:5070 (meters).
+        a: Array of centroids as [x, y] in EPSG:5070 (meters).
+        b: Array of centroids as [x, y] in EPSG:5070 (meters).
+
+    Returns:
+        Tuple of matched centroid indices and distances in miles.
     """
 
     return pairwise_distances_argmin_min(a, b, metric=calc_distance_miles)
