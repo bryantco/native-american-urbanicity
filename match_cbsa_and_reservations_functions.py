@@ -1,3 +1,5 @@
+import re
+
 import geopandas as gpd
 import numpy as np
 from pygris import core_based_statistical_areas, native_areas, states
@@ -6,6 +8,12 @@ from shapely.geometry.base import BaseGeometry
 from sklearn.metrics import pairwise_distances_argmin_min
 
 METERS_PER_MILE = 1609.344
+
+
+def convert_str_snakecase(value: str) -> str:
+    value = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", value)
+    value = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", value)
+    return re.sub(r"[^a-zA-Z0-9]+", "_", value).strip("_").lower()
 
 
 def get_conus_native_areas(year: int) -> gpd.GeoDataFrame:
